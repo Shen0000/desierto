@@ -1,0 +1,346 @@
+:root {
+  --ink: #1f2a24;
+  --ink-soft: #3d4a42;
+  --sand: #e4d2b0;
+  --sand-deep: #c9ae7e;
+  --sky-top: #8eb6c9;
+  --sky-mid: #c5d6c8;
+  --sky-horizon: #efd9b0;
+  --accent: #2f6f5e;
+  --accent-soft: rgba(47, 111, 94, 0.14);
+  --paper: rgba(255, 248, 235, 0.55);
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-display);
+  background: var(--sky-horizon);
+  overflow-x: hidden;
+}
+
+.sky {
+  position: fixed;
+  inset: 0 0 35% 0;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255, 236, 179, 0.85) 0 7%, transparent 8%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-horizon) 100%);
+  animation: sky-drift 18s ease-in-out infinite alternate;
+  z-index: -2;
+}
+
+.dunes {
+  position: fixed;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 42vh;
+  background:
+    radial-gradient(120% 90% at 15% 100%, var(--sand-deep) 0 42%, transparent 43%),
+    radial-gradient(110% 85% at 55% 110%, var(--sand) 0 48%, transparent 49%),
+    radial-gradient(130% 95% at 90% 100%, #b8945f 0 40%, transparent 41%),
+    linear-gradient(180deg, transparent 0%, rgba(184, 148, 95, 0.35) 100%);
+  animation: dune-shift 22s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+.stage {
+  width: min(1240px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5rem) 0 4rem;
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+}
+
+.brand {
+  margin: 0;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--ink);
+}
+
+.headline {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.lede {
+  margin: 0 0 1.25rem;
+  max-width: 36ch;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.carousel {
+  width: 100%;
+  display: grid;
+  grid-template-areas:
+    "viewport"
+    "caption"
+    "controls";
+  gap: 1rem;
+}
+
+.carousel > .caption {
+  grid-area: caption;
+}
+
+.carousel > .viewport {
+  grid-area: viewport;
+}
+
+.carousel > .controls {
+  grid-area: controls;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  min-height: clamp(20rem, 58vh, 36rem);
+  padding: clamp(0.9rem, 2.2vw, 1.5rem);
+  background: rgba(12, 14, 16, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(31, 42, 36, 0.18);
+  overflow: auto;
+  display: grid;
+  place-items: center;
+}
+
+.carousel-status {
+  margin: 0;
+  color: rgba(255, 248, 235, 0.8);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+/* Frame only — each art <pre> keeps its own inline styles */
+.slide {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease;
+}
+
+.slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[hidden] {
+  display: none;
+}
+
+.slide > pre {
+  display: block;
+  margin: 0;
+  width: max-content;
+  max-width: none;
+  overflow: visible;
+  white-space: pre;
+  line-height: 1.1;
+  font-family: ui-monospace, "IBM Plex Mono", monospace;
+}
+
+.slide > pre b {
+  font-weight: inherit;
+}
+
+.caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.carousel:fullscreen,
+.carousel:-webkit-full-screen,
+.carousel.is-fullscreen {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 3vw, 2.5rem);
+  background: #0b0d0f;
+  grid-template-areas:
+    "caption"
+    "viewport"
+    "controls";
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  align-content: stretch;
+}
+
+.carousel:fullscreen .caption,
+.carousel:-webkit-full-screen .caption,
+.carousel.is-fullscreen .caption {
+  color: rgba(255, 248, 235, 0.82);
+  text-align: center;
+  max-width: 70ch;
+  justify-self: center;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  line-height: 1.4;
+}
+
+.carousel:fullscreen .viewport,
+.carousel:-webkit-full-screen .viewport,
+.carousel.is-fullscreen .viewport {
+  min-height: 0;
+  height: 100%;
+  border: none;
+  background: #000;
+}
+
+.carousel:fullscreen .controls,
+.carousel:-webkit-full-screen .controls,
+.carousel.is-fullscreen .controls {
+  justify-content: center;
+}
+
+.carousel:fullscreen button,
+.carousel:-webkit-full-screen button,
+.carousel.is-fullscreen button {
+  background: rgba(255, 248, 235, 0.08);
+  color: rgba(255, 248, 235, 0.9);
+  border-color: rgba(255, 248, 235, 0.28);
+}
+
+.carousel:fullscreen .dot,
+.carousel:-webkit-full-screen .dot,
+.carousel.is-fullscreen .dot {
+  border-color: rgba(255, 248, 235, 0.4);
+}
+
+.carousel:fullscreen .dot[aria-selected="true"],
+.carousel:-webkit-full-screen .dot[aria-selected="true"],
+.carousel.is-fullscreen .dot[aria-selected="true"] {
+  background: rgba(255, 248, 235, 0.9);
+  border-color: rgba(255, 248, 235, 0.9);
+}
+
+button {
+  appearance: none;
+  border: 1px solid rgba(31, 42, 36, 0.28);
+  background: rgba(255, 248, 235, 0.7);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  outline: none;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.dots {
+  display: flex;
+  gap: 0.45rem;
+  margin-left: 0.25rem;
+  margin-right: auto;
+}
+
+.dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid rgba(31, 42, 36, 0.35);
+  background: transparent;
+}
+
+.dot[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@keyframes sky-drift {
+  from {
+    filter: saturate(1) brightness(1);
+  }
+  to {
+    filter: saturate(1.08) brightness(1.03);
+  }
+}
+
+@keyframes dune-shift {
+  from {
+    transform: translateX(-1.5%);
+  }
+  to {
+    transform: translateX(1.5%);
+  }
+}
+
+@media (max-width: 640px) {
+  .controls {
+    width: 100%;
+  }
+
+  .dots {
+    order: 3;
+    width: 100%;
+    margin: 0.25rem 0 0;
+  }
+
+  #fullscreen {
+    margin-left: 0;
+  }
+
+  button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .dunes,
+  .slide {
+    animation: none;
+    transition: none;
+  }
+}

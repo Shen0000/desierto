@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>desierto</title>
+    <meta
+      name="description"
+      content="A small carousel of desert text art."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="dunes" aria-hidden="true"></div>
+
+    <main class="stage">
+      <p class="brand">el desierto</p>
+      <h1 class="headline">Proyecto final de Brendan Shen para la clase del desierto</h1>
+      <p class="lede">
+        Un carrusel de escenas de desierto dibujadas en caracteres monoespaciados, con citas de <i>los migrantes que no importan</i> por Óscar Martínez.
+      </p>
+
+      <section
+        class="carousel"
+        id="carousel"
+        aria-roledescription="carousel"
+        aria-label="Desert text art"
+      >
+        <p class="caption" id="caption" aria-live="polite"></p>
+
+        <div class="viewport">
+          <p class="carousel-status" id="carousel-status">Loading art…</p>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="prev" aria-label="Previous slide">
+            Prev
+          </button>
+          <div
+            class="dots"
+            id="dots"
+            role="tablist"
+            aria-label="Choose slide"
+          ></div>
+          <button type="button" id="next" aria-label="Next slide">Next</button>
+          <button
+            type="button"
+            id="fullscreen"
+            aria-pressed="false"
+            aria-label="Enter fullscreen"
+          >
+            Fullscreen
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="carousel.js"></script>
+  </body>
+</html>
