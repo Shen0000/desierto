@@ -1,28 +1,5 @@
-# desierto
+# los migrantes que importan:
+## un exploración textual-visual
 
-A simple static website with a carousel of desert text art.
+Esta obra combina citas de los migrantes que no importan por Óscar Martínez e imágenes relacionadas con las citas. Incluye imágenes del desierto de Altar, La Bestia, muro de Tijuana, migrantes debajo de un puente, y patrullas estadounidenses, hechos por citas cortas perteneciendo a cada imágen. Hay dos acciones en esta obra: 1) La obra repite las citas para crear las imágenes, representando la repetición de experiencias de los migrantes mencionado por el libro. 2) La obra proyecta las imágenes encima de un objeto, y dependiendo de cuál objeto, su forma cambiará; entonces, la audiencia puede jugar con la configuración y experimentar con los resultados.
 
-## Local preview
-
-Open `index.html` in a browser, or serve the folder:
-
-```bash
-npx serve .
-```
-
-## Deploy on Vercel
-
-No build step — Vercel can host these files as a static site.
-
-1. Push this repo to GitHub (already linked if using this remote).
-2. Import the project at [vercel.com/new](https://vercel.com/new).
-3. Leave **Framework Preset** as Other / no framework.
-4. Leave **Build Command** and **Output Directory** empty.
-5. Deploy.
-
-Or with the CLI:
-
-```bash
-npx vercel      # preview
-npx vercel --prod
-```
